@@ -1,73 +1,89 @@
 # Meal Planner & Grocery List – Specification (SDD)
 
-## 1. Mục tiêu
+## 1. Objective
 
-Xây dựng ứng dụng **quản lý công thức nấu ăn (Recipe)**, cho phép người dùng:
+To build a **recipe management** application that allows users to:
 
-* Lưu công thức với nguyên liệu & định lượng
-* Lập **Weekly Meal Plan**
-* Tự động sinh **Grocery List** (gộp nguyên liệu)
-* Tìm kiếm theo **nguyên liệu** và **diet tags**
+* Save recipes with ingredients and quantities
+* Create **Weekly Meal Plans**
+* Automatically generate **Grocery Lists** (combining ingredients)
+* Search by **ingredients** and **diet tags**
 
 ---
 
-## 2. Phạm vi (Scope)
+## 2. Scope
 
 ### In-scope
 
 * CRUD Recipe
+* Edit recipe: If the recipe changes, the meal plan remains the same, only the recipe is updated.
+
 * Ingredient + quantity
+* Serving sizes are calculated based on the number of adults or children.
+* weekStartDate is Monday; a day can have multiple meal plans, based on ingredients or recipes entered on the last day of the previous week.
+
+* Each account can create multiple menu groups (e.g., for (For the whole family, for babies, etc.) When changing groups, the recipe will be based on the specific recipe for that group.
+* One recipe per week, no two recipes appear.
+
+* SQL database
 * Diet tags (vegan, keto, low-carb…)
-* Weekly Meal Plan (7 ngày)
-* Sinh Grocery List từ Meal Plan
-* Tìm kiếm & lọc Recipe
+* Weekly Meal Plan (7 days)
+* Generate Grocery List from Meal Plan
+* Search & filter Recipes: Exact search, case-insensitive, search for multiple ingredients (using multi-select)
+* Recipes are presented step-by-step, including: ingredient selection (select + enter the quantity for one adult/child serving), preparation (enter text), cooking method (enter text)
+* Validate: No blank input allowed, if there is an error, a toast message will be displayed, selection of the next week's plan is not mandatory, if there is no plan, no shopping plan will be displayed, if there is a plan, the shopping plan will be sent
+* No limit on the number of ingredients per recipe, maximum number of recipes per day
 
-### Out-of-scope
+### Out-of-Scope
 
-* User authentication nâng cao
-* Nutrition calories chi tiết
-* Mobile app
-* Chia sẻ recipe công khai
+* Advanced User Authentication
+* Detailed Nutrition Calories
+* Mobile App
+* Public Recipe Sharing
 
 ---
 
-## 3. Thuật ngữ
+## 3. Terminology
 
-* **Recipe**: Công thức nấu ăn
-* **Ingredient**: Nguyên liệu
-* **Meal Plan**: Kế hoạch ăn theo tuần
-* **Grocery List**: Danh sách mua sắm được gộp
+* **Recipe**: Cooking Recipe
+* **Ingredient**: Ingredients
+* **Meal Plan**: Weekly Meal Plan
+* **Grocery List**: Grouped Shopping List
 
 ---
 
 ## 4. Functional Requirements
 
-### FR-01: Quản lý Recipe
+### FR-01: Recipe Management
 
-* Tạo / sửa / xóa Recipe
-* Recipe gồm:
+* Create / Edit / Delete Recipes
 
-  * name
-  * ingredients[] { name, quantity, unit }
-  * instructions (text)
-  * dietTags[]
+* Recipe includes:
 
-### FR-02: Tìm kiếm & Lọc Recipe
+* name
 
-* Tìm theo tên recipe
-* Lọc theo ingredient
-* Lọc theo diet tag
+* ingredients[] { name, quantity, unit }
+
+* instructions (text)
+
+* dietTags[]
+
+### FR-02: Recipe Search & Filtering
+
+* Search by recipe name
+* Filter by ingredient
+* Filter by diet tag
 
 ### FR-03: Weekly Meal Plan
 
-* Tạo Meal Plan cho 1 tuần (Mon–Sun)
-* Mỗi ngày có thể gán 1 hoặc nhiều Recipe
+* Create a Meal Plan for one week (Mon-Sun)
+* Each day can be assigned one or more items Recipe
 
-### FR-04: Sinh Grocery List
+### FR-04: Generating Grocery List
 
-* Từ Weekly Meal Plan
-* Gộp các ingredient trùng nhau
-* Cộng dồn quantity theo cùng unit
+* From Weekly Meal Plan
+* Merge duplicate ingredients
+* Accumulate quantities by unit
 
 ---
 
@@ -75,81 +91,87 @@ Xây dựng ứng dụng **quản lý công thức nấu ăn (Recipe)**, cho ph�
 
 ### NFR-01: Performance
 
-* Search recipe < **500ms p95** với 1,000 recipes
+* Search recipe < **500ms p95** with 1,000 recipes
 * Generate Grocery List < **1s**
 
 ### NFR-02: Data Integrity
 
-* Không mất dữ liệu khi reload
-* Meal Plan chỉ tham chiếu Recipe tồn tại
+* No data loss on reload
+* Meal Plan only references existing recipes
 
 ### NFR-03: Maintainability
 
-* Logic gộp Grocery List nằm trong service riêng
-* Có test cho logic gộp nguyên liệu
+* Grocery List merging logic is in a separate service
+* Tests are available for ingredient merging logic
 
 ---
-
 ## 6. Given – When – Then (Behavior Scenarios)
 
-### Scenario 1: Tạo Recipe
+### Scenario 1: Creating a Recipe
 
-**Given** người dùng nhập recipe mới
-**When** lưu recipe
-**Then** recipe được lưu và xuất hiện trong danh sách
-
----
-
-### Scenario 2: Tìm Recipe theo Ingredient
-
-**Given** tồn tại recipe có ingredient "Chicken"
-**When** search theo "Chicken"
-**Then** recipe đó được trả về
+**Given** the user enters a new recipe
+**When** the recipe is saved
+**Then** the recipe is saved and appears in List
 
 ---
 
-### Scenario 3: Tạo Weekly Meal Plan
+### Scenario 2: Search for Recipe by Ingredient
 
-**Given** có các recipe A và B
-**When** gán recipe A cho Monday, recipe B cho Tuesday
-**Then** meal plan được lưu cho tuần đó
+**Given** a recipe exists with the ingredient "Chicken"
+
+**When** search by "Chicken"
+
+**Then** that recipe is returned
 
 ---
 
-### Scenario 4: Sinh Grocery List
+### Scenario 3: Create Weekly Meal Plan
 
-**Given** meal plan gồm:
+**Given** recipes A and B
+
+**When** recipe A is assigned to Monday, recipe B to Tuesday
+
+**Then** the meal plan is saved for that week
+
+---
+
+### Scenario 4: Generate Grocery List
+
+**Given** meal plan includes:
 
 * Recipe A: 200g Chicken
 * Recipe B: 300g Chicken
-  **When** sinh grocery list
-  **Then** grocery list có Chicken 500g
+
+**When** the grocery list is generated
+
+**Then** the grocery list contains 500g Chicken
 
 ---
 
 ## 7. Edge Cases
 
-* Ingredient trùng tên nhưng khác unit (g vs kg)
-* Recipe bị xóa khi đang dùng trong Meal Plan
-* Meal Plan rỗng
+* Ingredient has the same name but different units (g vs kg)
+
+* Recipe is deleted while in use in the Meal Plan
+
+* Meal Plan is empty
 
 ---
-
 ## 8. Data Model
 
 ### recipes
 
 * id (uuid)
-* name
+*name
 * instructions
 * dietTags[]
 * createdAt
 
-### ingredients
+###ingredients
 
 * id (uuid)
 * recipeId (FK)
-* name
+*name
 * quantity
 * unit
 
@@ -161,7 +183,7 @@ Xây dựng ứng dụng **quản lý công thức nấu ăn (Recipe)**, cho ph�
 ### meal_plan_items
 
 * mealPlanId (FK)
-* dayOfWeek
+*dayOfWeek
 * recipeId (FK)
 
 ---
@@ -177,7 +199,7 @@ Create recipe
 Query:
 
 * search
-* ingredient
+* ingredients
 * dietTag
 
 ### POST /meal-plans
@@ -192,9 +214,10 @@ Generate grocery list
 
 ## 10. Test Strategy
 
-### Unit Tests
+### Units Tests
 
 * Ingredient merge logic
+
 * Recipe validation
 
 ### Integration Tests
@@ -205,6 +228,6 @@ Generate grocery list
 
 ## 11. Success Criteria
 
-* Tất cả Given–When–Then có thể viết test
-* Không có feature ngoài Spec
-* Repo được gen hoàn toàn từ Spec bằng Agent Mode
+* All Given–When–Then conditions can be tested
+* No features outside the Spec
+* Repo is generated entirely from the Spec using Agent Mode
