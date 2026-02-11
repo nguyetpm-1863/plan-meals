@@ -1,0 +1,159 @@
+{
+  "common": {
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "create": "Tạo mới",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "loading": "Đang tải...",
+    "error": "Lỗi",
+    "success": "Thành công",
+    "confirm_delete": "Bạn có chắc chắn muốn xóa mục này?",
+    "close": "Đóng",
+    "back": "Quay lại",
+    "submit": "Gửi",
+    "add": "Thêm",
+    "remove": "Xóa",
+    "clear": "Xóa hết",
+    "view": "Xem",
+    "update": "Cập nhật",
+    "select": "Chọn",
+    "no_results": "Không tìm thấy kết quả"
+  },
+  "nav": {
+    "recipes": "Công thức",
+    "ingredients": "Nguyên liệu",
+    "meal_plans": "Kế hoạch bữa ăn",
+    "home": "Trang chủ"
+  },
+  "recipes": {
+    "title": "Công thức nấu ăn",
+    "create_new": "Tạo công thức mới",
+    "edit_recipe": "Sửa công thức",
+    "recipe_list": "Danh sách công thức",
+    "recipe_detail": "Chi tiết công thức",
+    "search_placeholder": "Tìm công thức theo tên...",
+    "filter_by_tags": "Lọc theo thẻ:",
+    "filter_by_ingredients": "Lọc theo nguyên liệu:",
+    "clear_filters": "Xóa bộ lọc",
+    "no_recipes": "Không tìm thấy công thức nào",
+    "delete_confirm": "Bạn có chắc chắn muốn xóa công thức này?",
+    "fields": {
+      "title": "Tên món",
+      "title_placeholder": "Nhập tên công thức",
+      "description": "Mô tả",
+      "description_placeholder": "Mô tả ngắn (tùy chọn)",
+      "ingredients": "Nguyên liệu",
+      "preparation": "Các bước chuẩn bị",
+      "preparation_placeholder": "Nhập các bước chuẩn bị...",
+      "cooking_method": "Cách nấu",
+      "cooking_method_placeholder": "Nhập hướng dẫn nấu...",
+      "tags": "Thẻ"
+    },
+    "validation": {
+      "title_required": "Tên công thức là bắt buộc",
+      "ingredients_required": "Phải có ít nhất một nguyên liệu"
+    },
+    "success": {
+      "created": "Tạo công thức thành công!",
+      "updated": "Cập nhật công thức thành công!",
+      "deleted": "Xóa công thức thành công!"
+    }
+  },
+  "ingredients": {
+    "title": "Nguyên liệu",
+    "create_new": "Thêm nguyên liệu mới",
+    "edit_ingredient": "Sửa nguyên liệu",
+    "ingredient_list": "Danh sách nguyên liệu",
+    "no_ingredients": "Không có nguyên liệu nào",
+    "delete_confirm": "Bạn có chắc chắn muốn xóa nguyên liệu này?",
+    "search_placeholder": "Tìm nguyên liệu...",
+    "select_ingredient": "Chọn nguyên liệu",
+    "fields": {
+      "name": "Tên",
+      "name_placeholder": "Nhập tên nguyên liệu",
+      "unit": "Đơn vị",
+      "unit_placeholder": "VD: g, ml, cái",
+      "icon": "Icon",
+      "icon_placeholder": "Nhập emoji (VD: 🥕)",
+      "quantity": "Số lượng"
+    },
+    "validation": {
+      "name_required": "Tên nguyên liệu là bắt buộc",
+      "unit_required": "Đơn vị là bắt buộc",
+      "no_duplicates": "Nguyên liệu với tên này đã tồn tại"
+    },
+    "success": {
+      "created": "Thêm nguyên liệu thành công!",
+      "updated": "Cập nhật nguyên liệu thành công!",
+      "deleted": "Xóa nguyên liệu thành công!"
+    }
+  },
+  "meal_plans": {
+    "title": "Kế hoạch bữa ăn",
+    "create_new": "Tạo kế hoạch mới",
+    "edit_meal_plan": "Sửa kế hoạch",
+    "meal_plan_list": "Danh sách kế hoạch",
+    "meal_plan_detail": "Chi tiết kế hoạch",
+    "no_meal_plans": "Chưa có kế hoạch nào",
+    "delete_confirm": "Bạn có chắc chắn muốn xóa kế hoạch này?",
+    "week_of": "Tuần bắt đầu",
+    "select_group": "Chọn nhóm bữa ăn:",
+    "select_group_for_shopping": "Chọn nhóm cho danh sách mua sắm:",
+    "generate_shopping_list": "Tạo danh sách mua sắm",
+    "recipes_this_week": "công thức tuần này",
+    "fields": {
+      "week_start_date": "Ngày bắt đầu tuần",
+      "week_start_date_note": "(phải là thứ Hai)",
+      "meal_group": "Nhóm bữa ăn",
+      "recipes_for_day": "Công thức cho"
+    },
+    "days": {
+      "monday": "Thứ Hai",
+      "tuesday": "Thứ Ba",
+      "wednesday": "Thứ Tư",
+      "thursday": "Thứ Năm",
+      "friday": "Thứ Sáu",
+      "saturday": "Thứ Bảy",
+      "sunday": "Chủ Nhật"
+    },
+    "meal_groups": {
+      "single": "Độc thân",
+      "couple": "Cặp đôi",
+      "family": "Gia đình",
+      "baby": "Em bé",
+      "servings": "phần"
+    },
+    "validation": {
+      "date_required": "Ngày bắt đầu tuần là bắt buộc",
+      "must_be_monday": "Ngày bắt đầu phải là thứ Hai",
+      "at_least_one_recipe": "Vui lòng thêm ít nhất một công thức",
+      "duplicate_recipe": "Một công thức chỉ có thể xuất hiện một lần mỗi tuần"
+    },
+    "success": {
+      "created": "Tạo kế hoạch thành công!",
+      "updated": "Cập nhật kế hoạch thành công!",
+      "deleted": "Xóa kế hoạch thành công!"
+    }
+  },
+  "shopping_list": {
+    "title": "Danh sách mua sắm",
+    "for_week": "Cho tuần",
+    "progress": "Tiến độ",
+    "completed": "hoàn thành",
+    "purchased": "Đã mua",
+    "not_purchased": "Chưa mua",
+    "no_items": "Không có mục nào trong danh sách",
+    "total_items": "Tổng số mục",
+    "back_to_meal_plan": "Quay lại kế hoạch"
+  },
+  "errors": {
+    "failed_to_load": "Tải dữ liệu thất bại",
+    "failed_to_save": "Lưu dữ liệu thất bại",
+    "failed_to_delete": "Xóa mục thất bại",
+    "network_error": "Lỗi mạng. Vui lòng kiểm tra kết nối.",
+    "validation_error": "Vui lòng sửa lỗi trước khi gửi"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Create",
+    "search": "Search",
+    "filter": "Filter",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "confirm_delete": "Are you sure you want to delete this item?",
+    "close": "Close",
+    "back": "Back",
+    "submit": "Submit",
+    "add": "Add",
+    "remove": "Remove",
+    "clear": "Clear",
+    "view": "View",
+    "update": "Update",
+    "select": "Select",
+    "no_results": "No results found"
+  },
+  "nav": {
+    "recipes": "Recipes",
+    "ingredients": "Ingredients",
+    "meal_plans": "Meal Plans",
+    "home": "Home"
+  },
+  "recipes": {
+    "title": "Recipes",
+    "create_new": "Create New Recipe",
+    "edit_recipe": "Edit Recipe",
+    "recipe_list": "Recipe List",
+    "recipe_detail": "Recipe Detail",
+    "search_placeholder": "Search recipes by name...",
+    "filter_by_tags": "Filter by tags:",
+    "filter_by_ingredients": "Filter by ingredients:",
+    "clear_filters": "Clear Filters",
+    "no_recipes": "No recipes found",
+    "delete_confirm": "Are you sure you want to delete this recipe?",
+    "fields": {
+      "title": "Title",
+      "title_placeholder": "Enter recipe name",
+      "description": "Description",
+      "description_placeholder": "Short description (optional)",
+      "ingredients": "Ingredients",
+      "preparation": "Preparation Steps",
+      "preparation_placeholder": "Enter preparation steps...",
+      "cooking_method": "Cooking Method",
+      "cooking_method_placeholder": "Enter cooking instructions...",
+      "tags": "Tags"
+    },
+    "validation": {
+      "title_required": "Recipe title is required",
+      "ingredients_required": "At least one ingredient is required"
+    },
+    "success": {
+      "created": "Recipe created successfully!",
+      "updated": "Recipe updated successfully!",
+      "deleted": "Recipe deleted successfully!"
+    }
+  },
+  "ingredients": {
+    "title": "Ingredients",
+    "create_new": "Create New Ingredient",
+    "edit_ingredient": "Edit Ingredient",
+    "ingredient_list": "Ingredient List",
+    "no_ingredients": "No ingredients found",
+    "delete_confirm": "Are you sure you want to delete this ingredient?",
+    "search_placeholder": "Search ingredients...",
+    "select_ingredient": "Select an ingredient",
+    "fields": {
+      "name": "Name",
+      "name_placeholder": "Enter ingredient name",
+      "unit": "Unit",
+      "unit_placeholder": "e.g., g, ml, pcs",
+      "icon": "Icon",
+      "icon_placeholder": "Enter emoji (e.g., 🥕)",
+      "quantity": "Quantity"
+    },
+    "validation": {
+      "name_required": "Ingredient name is required",
+      "unit_required": "Unit is required",
+      "no_duplicates": "Ingredient with this name already exists"
+    },
+    "success": {
+      "created": "Ingredient created successfully!",
+      "updated": "Ingredient updated successfully!",
+      "deleted": "Ingredient deleted successfully!"
+    }
+  },
+  "meal_plans": {
+    "title": "Meal Plans",
+    "create_new": "Create New Meal Plan",
+    "edit_meal_plan": "Edit Meal Plan",
+    "meal_plan_list": "Meal Plan List",
+    "meal_plan_detail": "Meal Plan Detail",
+    "no_meal_plans": "No meal plans found",
+    "delete_confirm": "Are you sure you want to delete this meal plan?",
+    "week_of": "Week of",
+    "select_group": "Select meal group:",
+    "select_group_for_shopping": "Select meal group for shopping list:",
+    "generate_shopping_list": "Generate Shopping List",
+    "recipes_this_week": "recipes this week",
+    "fields": {
+      "week_start_date": "Week Start Date",
+      "week_start_date_note": "(must be Monday)",
+      "meal_group": "Meal Group",
+      "recipes_for_day": "Recipes for"
+    },
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    },
+    "meal_groups": {
+      "single": "Single",
+      "couple": "Couple",
+      "family": "Family",
+      "baby": "Baby",
+      "servings": "servings"
+    },
+    "validation": {
+      "date_required": "Week start date is required",
+      "must_be_monday": "Week start date must be a Monday",
+      "at_least_one_recipe": "Please add at least one recipe to the meal plan",
+      "duplicate_recipe": "A recipe can only appear once per week"
+    },
+    "success": {
+      "created": "Meal plan created successfully!",
+      "updated": "Meal plan updated successfully!",
+      "deleted": "Meal plan deleted successfully!"
+    }
+  },
+  "shopping_list": {
+    "title": "Shopping List",
+    "for_week": "For Week of",
+    "progress": "Progress",
+    "completed": "completed",
+    "purchased": "Purchased",
+    "not_purchased": "Not Purchased",
+    "no_items": "No items in shopping list",
+    "total_items": "Total Items",
+    "back_to_meal_plan": "Back to Meal Plan"
+  },
+  "errors": {
+    "failed_to_load": "Failed to load data",
+    "failed_to_save": "Failed to save data",
+    "failed_to_delete": "Failed to delete item",
+    "network_error": "Network error. Please check your connection.",
+    "validation_error": "Please fix the errors before submitting"
+  }
+}
